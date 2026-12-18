@@ -15,3 +15,7 @@ In `.claude/settings.json`:
 - **Deny:** reading or editing `.env`, `git push --force` / `-f` and `rm -rf`.
 
 Without the deny rules, Claude could read `.env` while debugging config. That would put real secrets into its context, where they could end up in logs, commits or requests to outside services. It could also edit `.env` and quietly break someone's local setup. A force push could overwrite teammates' commits on the remote, and a careless `rm -rf` could delete work that was never committed. Deny rules block these actions outright, even in auto mode or if I approve something by accident. An "ask" rule only works if I read every prompt carefully.
+
+## Verification
+
+`/memory` showed CLAUDE.md loaded, and `/permissions` showed the configured rules.
